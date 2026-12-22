@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "tetomod:baguette"
+    },
+    "title": {
+      "text": "Fresh Bread"
+    },
+    "description": {
+      "text": "Get a baguette"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tetomod:baguette"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

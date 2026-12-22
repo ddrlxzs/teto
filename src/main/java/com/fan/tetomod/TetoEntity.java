@@ -1,6 +1,10 @@
 package com.fan.tetomod;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
@@ -16,6 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class TetoEntity extends TamableAnimal {
+    private BlockPos jukebox;
+    private boolean dancing;
+
     public TetoEntity(EntityType<? extends TetoEntity> type, Level level) {
         super(type, level);
     }
@@ -48,13 +55,14 @@ public class TetoEntity extends TamableAnimal {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        boolean bread = stack.is(TetoMod.BAGUETTE.get());
+        boolean bread = stack.is(TetoMod.BAGUETTE.get()) || stack.is(TetoMod.GOLDEN.get());
 
         if (bread && (!isTame() || getHealth() < getMaxHealth())) {
             if (!level().isClientSide) {
+                float amount = stack.is(TetoMod.GOLDEN.get()) ? 30.0F : 8.0F;
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 if (!isTame()) tame(player);
-                heal(8.0F);
+                heal(amount);
                 playSound(TetoMod.HAPPY.get(), 1.0F, 1.0F);
                 ((ServerLevel) level()).sendParticles(ParticleTypes.HEART, getX(), getY() + 2, getZ(), 7, 0.4, 0.3, 0.4, 0);
             }
@@ -78,4 +86,36 @@ public class TetoEntity extends TamableAnimal {
     @Override public int getAmbientSoundInterval() { return 240; }
     @Override public boolean removeWhenFarAway(double distance) { return false; }
     @Override public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob other) { return null; }
+
+    public boolean isDancing() { return dancing; }
+
+    @Override
+    public boolean isFood(ItemStack stack) { return false; }
+
+    @Override
+    public void setRecordPlayingNearby(BlockPos pos, boolean playing) {
+        jukebox = pos;
+        dancing = playing;
+    }
+
+    @Override
+    public void aiStep() {
+        if (dancing && (jukebox == null || !jukebox.closerToCenterThan(position(), 3.46)
+                || !level().getBlockState(jukebox).is(Blocks.JUKEBOX))) {
+            dancing = false;
+        }
+        super.aiStep();
+
+        if (level().isClientSide) {
+            if (dancing && tickCount % 8 == 0) {
+                level().addParticle(ParticleTypes.NOTE, getX(), getY() + 2.2, getZ(), random.nextInt(25) / 24.0, 0, 0);
+            }
+        } else if (tickCount % 100 == 0 && isTame()) {
+            LivingEntity owner = getOwner();
+            if (owner != null && distanceToSqr(owner) < 64 && owner.getHealth() < owner.getMaxHealth() * 0.5F) {
+                owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100));
+                playSound(TetoMod.HAPPY.get(), 1.0F, 1.2F);
+            }
+        }
+    }
 }
