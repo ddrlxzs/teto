@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "tetomod:teto_disc"
+    },
+    "title": {
+      "text": "Press Play"
+    },
+    "description": {
+      "text": "Get the music disc"
+    }
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tetomod:teto_disc"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "tetomod:root"
+}

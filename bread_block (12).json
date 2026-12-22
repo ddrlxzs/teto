@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "tetomod:baguette"
+    }
+  },
+  "result": {
+    "item": "tetomod:bread_block",
+    "count": 1
+  }
+}

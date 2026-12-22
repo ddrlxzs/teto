@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "tetomod:golden_baguette"
+    },
+    "title": {
+      "text": "Golden Crust"
+    },
+    "description": {
+      "text": "Bake a golden baguette"
+    }
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tetomod:golden_baguette"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "tetomod:root"
+}

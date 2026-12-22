@@ -1,0 +1,80 @@
+{
+  "teto_ambient": {
+    "sounds": [
+      {
+        "name": "tetomod:teto_ambient"
+      }
+    ]
+  },
+  "teto_hurt": {
+    "sounds": [
+      {
+        "name": "tetomod:teto_hurt"
+      }
+    ]
+  },
+  "teto_happy": {
+    "sounds": [
+      {
+        "name": "tetomod:teto_happy"
+      }
+    ]
+  },
+  "bonk": {
+    "sounds": [
+      {
+        "name": "tetomod:bonk"
+      }
+    ]
+  },
+  "drill": {
+    "sounds": [
+      {
+        "name": "tetomod:drill"
+      }
+    ]
+  },
+  "dash": {
+    "sounds": [
+      {
+        "name": "tetomod:dash"
+      }
+    ]
+  },
+  "fanfare": {
+    "sounds": [
+      {
+        "name": "tetomod:fanfare"
+      }
+    ]
+  },
+  "fooled": {
+    "sounds": [
+      {
+        "name": "tetomod:fooled"
+      }
+    ]
+  },
+  "squeak": {
+    "sounds": [
+      {
+        "name": "tetomod:squeak"
+      }
+    ]
+  },
+  "throw": {
+    "sounds": [
+      {
+        "name": "tetomod:throw"
+      }
+    ]
+  },
+  "teto_song": {
+    "sounds": [
+      {
+        "name": "tetomod:teto_song",
+        "stream": true
+      }
+    ]
+  }
+}

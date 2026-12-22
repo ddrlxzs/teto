@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "item": "tetomod:teto_spawn_egg"
+    },
+    "title": {
+      "text": "A New Friend"
+    },
+    "description": {
+      "text": "Tame Teto"
+    }
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "tetomod:teto"
+        }
+      }
+    }
+  },
+  "parent": "tetomod:root"
+}
