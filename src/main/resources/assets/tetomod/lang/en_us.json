@@ -1,0 +1,17 @@
+{
+  "entity.tetomod.teto": "Kasane Teto",
+  "item.tetomod.baguette": "Baguette",
+  "item.tetomod.teto_disc": "Music Disc",
+  "item.tetomod.teto_disc.desc": "Placeholder Tune",
+  "item.tetomod.teto_spawn_egg": "Teto Spawn Egg",
+  "itemGroup.tetomod": "Teto",
+  "block.tetomod.red_block": "Teto Red Block",
+  "block.tetomod.bread_block": "Baguette Block",
+  "item.tetomod.baguette_bonker": "Baguette Bonker",
+  "item.tetomod.twin_drill": "Twin Drill",
+  "item.tetomod.april_card": "April Fools Card",
+  "item.tetomod.teto_disc_two": "Music Disc",
+  "item.tetomod.teto_disc_two.desc": "Drill Rush",
+  "item.tetomod.teto_disc_three": "Music Disc",
+  "item.tetomod.teto_disc_three.desc": "Bakery Evening"
+}
